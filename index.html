@@ -78,10 +78,11 @@
         --trending-image-ink: oklch(1 0 0);
         --trending-image-shade: linear-gradient(transparent, oklch(0 0 0 / 82%));
         --trending-shadow: 0 8px 24px oklch(0 0 0 / 5%);
-        /* Product photo panel (owner direction, 2026-11-10): every product
-           photo sits in this one bright-white panel with a thin gold
-           hairline edge, fitted whole — never cropped. */
-        --photo-panel: oklch(1 0 0);
+        /* Product photo panel (owner direction, 2026-11-29): every product
+           photo sits on the site's own warm ivory — one colour edge to
+           edge, fitted whole, never cropped, never a white box around a
+           different-coloured photo. */
+        --photo-panel: #F9F6F0;
         --photo-line: color-mix(in oklab, var(--gold) 40%, transparent);
         --preview-shadow: 0 24px 80px oklch(0 0 0 / 20%);
         --sale-glass-surface: color-mix(in oklab, var(--popover) 68%, transparent);
@@ -1138,7 +1139,7 @@
       /* Product cards */
       .pcard { position: relative; overflow: hidden; border-radius: 0.5rem; }
       .pcard .ph { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--photo-panel); box-shadow: inset 0 0 0 1px var(--photo-line); }
-      .pcard .ph img { width: 100%; height: 100%; object-fit: contain; padding: 1rem; transition: transform .7s; }
+      .pcard .ph img { width: 100%; height: 100%; object-fit: contain; padding: 0; transition: transform .7s; }
       .pcard:hover .ph img { transform: scale(1.05); }
       .pcard .ofo { position: absolute; top: 0.75rem; left: 0.75rem; border-radius: 0.25rem; border: 1px solid transparent; background: var(--primary); padding: 0.25rem 0.5rem; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary-foreground); z-index: 2; }
       .pcard .wish { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--border); background: var(--popover); box-shadow: 0 2px 8px oklch(0 0 0 / 18%); z-index: 2; }
@@ -1180,10 +1181,10 @@
       @media (min-width: 1200px) { .sc-slide { flex-basis: 33.5%; } }
       .sc-panel { height: 100%; border-radius: 0.5rem; background: color-mix(in oklab, var(--card) 45%, var(--background)); padding: 1.75rem 1rem 1.5rem; text-align: center; cursor: pointer; opacity: 1; transform: scale(0.92); transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), background 0.85s ease, box-shadow 0.85s ease; }
       .sc-slide.is-center .sc-panel { opacity: 1; transform: scale(1); background: var(--card); box-shadow: var(--trending-shadow); cursor: pointer; }
-      .sc-panel img { width: 100%; height: 240px; object-fit: contain; margin: 0 auto; background: var(--photo-panel); border: 1px solid var(--photo-line); border-radius: 0.375rem; padding: 1rem; }
-      @media (min-width: 768px) { .sc-panel img { height: 330px; } }
-      .sc-slide.is-center .sc-panel img { height: 270px; }
-      @media (min-width: 768px) { .sc-slide.is-center .sc-panel img { height: 380px; } }
+      .sc-panel img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto; background: var(--photo-panel); border: 1px solid var(--photo-line); border-radius: 0.375rem; padding: 0; }
+      @media (min-width: 768px) { .sc-panel img { height: auto; } }
+      .sc-slide.is-center .sc-panel img { height: auto; }
+      @media (min-width: 768px) { .sc-slide.is-center .sc-panel img { height: auto; } }
       .sc-details { margin-top: 1.25rem; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.55s ease 0.18s, transform 0.55s ease 0.18s, visibility 0s linear 0.2s; }
       .sc-slide.is-center .sc-details { opacity: 1; visibility: visible; transform: none; }
       .sc-name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; line-height: 1.2; color: var(--foreground); }
@@ -1203,7 +1204,7 @@
       .add-btn.in { border-color: color-mix(in oklab, var(--gold) 60%, transparent); color: var(--gold); }
       .add-btn svg { width: 14px; height: 14px; }
       .item-main { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 0.25rem; background: var(--photo-panel); border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); box-shadow: 0 14px 34px rgba(122, 92, 30, 0.10), 0 2px 8px rgba(122, 92, 30, 0.06); cursor: zoom-in; }
-      .item-main img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 1.5rem; transition: transform 0.3s; }
+      .item-main img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 0; transition: transform 0.3s; }
       .item-main.zoomed { cursor: zoom-out; }
       .item-main.zoomed img { transform: scale(2.1); }
       .item-qr-card { margin-top: 2rem; display: flex; align-items: center; gap: 1.25rem; background: #F9F6F0; border: 1px solid rgba(184,147,90,.45); border-radius: 0.25rem; padding: 1rem 1.25rem; }
@@ -1313,11 +1314,11 @@
 
       /* Item page */
       .gallery-main { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 0.25rem; background: var(--photo-panel); border: 1px solid var(--photo-line); }
-      .gallery-main img { width: 100%; height: 100%; object-fit: contain; padding: 1.5rem; cursor: zoom-in; transition: transform .3s; }
+      .gallery-main img { width: 100%; height: 100%; object-fit: contain; padding: 0; cursor: zoom-in; transition: transform .3s; }
       .gallery-thumbs { margin-top: 0.75rem; display: flex; gap: 0.75rem; }
       .gallery-thumbs button { width: 5rem; height: 5rem; overflow: hidden; border-radius: 0.25rem; border: 1px solid var(--border); padding: 0; background: var(--photo-panel); }
       .gallery-thumbs button.on { border-color: var(--gold); }
-      .gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; padding: 0.35rem; background: var(--photo-panel); }
+      .gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; padding: 0; background: var(--photo-panel); }
       .spec-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; row-gap: 1rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 0; font-size: 0.75rem; }
       .spec-grid .lb { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-foreground); }
       .spec-grid .vl { margin-top: 0.375rem; }
@@ -18895,7 +18896,7 @@ var PRODUCTS = [
             if (resEl) {
               resEl.innerHTML = pieces.length ? '<div class="voice-reveal" style="display:flex;gap:0.75rem;overflow-x:auto;padding-bottom:0.25rem" role="list" aria-label="Pieces that match">'
                 + pieces.map(function (p) {
-                  return '<a href="#/item/' + p.id + '" onclick="EJ.closeVoice()" style="width:10rem;flex-shrink:0;border-radius:0.5rem;overflow:hidden;background:oklch(1 0 0 / .06);border:1px solid oklch(1 0 0 / .12)"><img src="' + p.image + '" alt="' + esc(p.name) + '" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:0.6rem" /><span style="display:block;padding:0.625rem"><span style="display:block;font-size:0.75rem;line-height:1.35">' + esc(p.name) + '</span><span style="display:block;font-size:0.75rem;color:oklch(0.85 0.085 88);margin-top:0.25rem">' + priceLabel(p) + "</span></span></a>";
+                  return '<a href="#/item/' + p.id + '" onclick="EJ.closeVoice()" style="width:10rem;flex-shrink:0;border-radius:0.5rem;overflow:hidden;background:oklch(1 0 0 / .06);border:1px solid oklch(1 0 0 / .12)"><img src="' + p.image + '" alt="' + esc(p.name) + '" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#F9F6F0;padding:0" /><span style="display:block;padding:0.625rem"><span style="display:block;font-size:0.75rem;line-height:1.35">' + esc(p.name) + '</span><span style="display:block;font-size:0.75rem;color:oklch(0.85 0.085 88);margin-top:0.25rem">' + priceLabel(p) + "</span></span></a>";
                 }).join("") + "</div>" : "";
             }
           };
@@ -19478,12 +19479,12 @@ var PRODUCTS = [
         root.innerHTML = '<div class="trending-overlay" onclick="EJ.closeOverlays()"></div>'
           + '<div class="trending-preview" role="dialog" aria-label="' + esc(p.name) + '">'
           + '<button type="button" class="icon-btn" aria-label="Close product preview" style="position:absolute;right:0.75rem;top:0.75rem;z-index:10;border:1px solid var(--border);background:var(--popover)" onclick="EJ.closeOverlays()">' + icon("x", 16) + "</button>"
-          + '<div style="min-width:0;padding:1rem"><div style="position:relative;aspect-ratio:1;overflow:hidden;border-radius:0.375rem;background:#fff;border:1px solid color-mix(in oklab, var(--gold) 40%, transparent);touch-action:pan-y" ontouchstart="EJ.pvSwipeStart(event)" ontouchend="EJ.pvSwipeEnd(event)">'
-          + st.gallery.map(function (src, i) { return '<img src="' + src + '" alt="' + (i === st.active ? esc(p.name) + " — image " + (i + 1) : "") + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1rem;background:#fff;transition:opacity .3s;opacity:' + (i === st.active ? 1 : 0) + '" />'; }).join("")
+          + '<div style="min-width:0;padding:1rem"><div style="position:relative;aspect-ratio:1;overflow:hidden;border-radius:0.375rem;background:#F9F6F0;border:1px solid color-mix(in oklab, var(--gold) 40%, transparent);touch-action:pan-y" ontouchstart="EJ.pvSwipeStart(event)" ontouchend="EJ.pvSwipeEnd(event)">'
+          + st.gallery.map(function (src, i) { return '<img src="' + src + '" alt="' + (i === st.active ? esc(p.name) + " — image " + (i + 1) : "") + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0;background:#F9F6F0;transition:opacity .3s;opacity:' + (i === st.active ? 1 : 0) + '" />'; }).join("")
           + (st.gallery.length > 1 ? '<button type="button" class="icon-btn" aria-label="Previous product image" style="position:absolute;left:0.5rem;top:50%;transform:translateY(-50%);border:1px solid var(--border);background:var(--popover)" onclick="EJ.pvNav(-1)">' + icon("chevL", 16) + '</button><button type="button" class="icon-btn" aria-label="Next product image" style="position:absolute;right:0.5rem;top:50%;transform:translateY(-50%);border:1px solid var(--border);background:var(--popover)" onclick="EJ.pvNav(1)">' + icon("chevR", 16) + "</button>" : "")
           + "</div>"
           + '<div style="margin-top:0.75rem;display:flex;gap:0.5rem;overflow-x:auto">' + st.gallery.map(function (src, i) {
-            return '<button type="button" aria-label="Show product image ' + (i + 1) + '" aria-pressed="' + (i === st.active) + '" onclick="EJ.pvSet(' + i + ')" style="width:3.5rem;height:3.5rem;flex-shrink:0;overflow:hidden;border-radius:0.5rem;padding:0;' + (i === st.active ? "outline:2px solid var(--primary)" : "border:1px solid var(--border)") + '"><img src="' + src + '" alt="" style="width:100%;height:100%;object-fit:contain;padding:0.3rem;background:#fff" /></button>';
+            return '<button type="button" aria-label="Show product image ' + (i + 1) + '" aria-pressed="' + (i === st.active) + '" onclick="EJ.pvSet(' + i + ')" style="width:3.5rem;height:3.5rem;flex-shrink:0;overflow:hidden;border-radius:0.5rem;padding:0;' + (i === st.active ? "outline:2px solid var(--primary)" : "border:1px solid var(--border)") + '"><img src="' + src + '" alt="" style="width:100%;height:100%;object-fit:contain;padding:0;background:#F9F6F0" /></button>';
           }).join("") + "</div></div>"
           + '<div style="min-width:0;padding:0 1.5rem 1.5rem" class="pv-side"><p style="margin-bottom:0.75rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc(vendorName(p.vendor)) + '</p><h2 style="font-family:var(--font-display);font-size:1.875rem;line-height:1.15;padding-right:1.5rem">' + esc(p.name) + '</h2>'
           + '<p style="margin-top:1rem;font-size:0.875rem;line-height:1.65;color:var(--muted-foreground)">' + esc(p.description || (p.metal + " · " + p.stone)) + "</p>"
@@ -20182,7 +20183,7 @@ var PRODUCTS = [
         h += '<div><div class="item-main" id="itemMain" onclick="EJ.zoomToggle(event)" ontouchstart="EJ.itemSwipeStart(event)" ontouchend="EJ.itemSwipeEnd(event)"><img id="itemMainImg" src="' + gallery[0] + '" alt="' + esc(p.name) + '" width="1600" height="1500" /><span class="zoom-badge" id="zoomBadge">Tap or click to zoom</span></div>'
           + (gallery.length > 1 ? '<div id="itemGalleryCounter" class="ej-gallery-counter" aria-live="polite">1 / ' + gallery.length + '</div>' : "")
           + (gallery.length > 1 ? '<div id="itemThumbs" style="margin-top:0.75rem;display:flex;gap:0.75rem;overflow-x:auto">' + gallery.map(function (src, i) {
-            return '<button type="button" onclick="EJ.gallerySet(' + i + ')" aria-pressed="' + (i === 0) + '" style="width:5rem;height:5rem;flex-shrink:0;overflow:hidden;border-radius:0.25rem;border:1px solid ' + (i === 0 ? "var(--gold)" : "var(--border)") + ';padding:0"><img src="' + src + '" alt="' + (i ? "View " + (i + 1) : "Main view") + '" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:0.35rem;background:#fff" /></button>';
+            return '<button type="button" onclick="EJ.gallerySet(' + i + ')" aria-pressed="' + (i === 0) + '" style="width:5rem;height:5rem;flex-shrink:0;overflow:hidden;border-radius:0.25rem;border:1px solid ' + (i === 0 ? "var(--gold)" : "var(--border)") + ';padding:0"><img src="' + src + '" alt="' + (i ? "View " + (i + 1) : "Main view") + '" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:0;background:#F9F6F0" /></button>';
           }).join("") + "</div>" : "") + '<div class="vrs-open-row"><button type="button" class="vrs-open-btn" onclick="EJ.vrsOpen(\'' + p.id + '\')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="9" width="19" height="6.5" rx="1.25"/><path d="M6.25 9v3.25M10.25 9v4M14.25 9v3.25M18.25 9v4"/></svg>View In Real Size</button></div>' + "</div>";
         /* Details */
         h += '<div style="min-width:0"><header style="min-width:0">'
@@ -21048,7 +21049,7 @@ var PRODUCTS = [
           + '<p style="margin-top:0.5rem;font-size:0.875rem;color:var(--muted-foreground)">Matched first by stone colour, then by kind, then by metal — pieces that sit naturally beside this one.</p>';
         h += similar.length
           ? '<div style="margin-top:1.5rem;display:flex;gap:1rem;overflow-x:auto;padding-bottom:0.5rem">' + similar.map(function (s) {
-            return '<a href="#/item/' + s.id + '" style="display:block;width:11rem;flex-shrink:0"><span style="display:block;aspect-ratio:1;overflow:hidden;border-radius:0.25rem;border:1px solid var(--border);background:#fff"><img src="' + s.image + '" alt="' + esc(s.name) + '" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:0.6rem;background:#fff" /></span><span style="display:block;margin-top:0.5rem;font-size:0.875rem;line-height:1.35">' + esc(s.name) + '</span><span style="display:block;font-size:0.75rem;color:var(--muted-foreground)">' + priceLabel(s) + "</span></a>";
+            return '<a href="#/item/' + s.id + '" style="display:block;width:11rem;flex-shrink:0"><span style="display:block;aspect-ratio:1;overflow:hidden;border-radius:0.25rem;border:1px solid var(--border);background:#F9F6F0"><img src="' + s.image + '" alt="' + esc(s.name) + '" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:0;background:#F9F6F0" /></span><span style="display:block;margin-top:0.5rem;font-size:0.875rem;line-height:1.35">' + esc(s.name) + '</span><span style="display:block;font-size:0.75rem;color:var(--muted-foreground)">' + priceLabel(s) + "</span></a>";
           }).join("") + "</div>"
           : '<p style="margin-top:1.5rem;font-size:0.875rem;color:var(--muted-foreground)">Nothing else sits in this register yet.</p>';
         /* Pivot the Vault */
@@ -21745,7 +21746,7 @@ var PRODUCTS = [
             + (any.certification && any.certification !== "—" ? spec("Certification", any.certification) : "");
         }
         return '<div class="studio-alt-details" role="region" aria-label="Details — ' + esc(any.name) + '">'
-          + '<img src="' + any.image + '" alt="" width="200" height="200" style="width:5.5rem;height:5.5rem;object-fit:contain;background:#fff;padding:0.35rem;border-radius:12px;border:1px solid color-mix(in oklab, var(--gold) 30%, transparent)" />'
+          + '<img src="' + any.image + '" alt="" width="200" height="200" style="width:5.5rem;height:5.5rem;object-fit:contain;background:#F9F6F0;padding:0.35rem;border-radius:12px;border:1px solid color-mix(in oklab, var(--gold) 30%, transparent)" />'
           + '<div class="sad-main"><p class="sad-name">' + esc(any.name) + "</p>" + priceHtml + '<dl class="sad-specs">' + rows + "</dl></div>"
           + '<button type="button" class="btn-gold" onclick="EJ.studioAlt(\'' + any.id + '\')">Customize this design</button>'
           + noteHtml
@@ -21758,7 +21759,7 @@ var PRODUCTS = [
           + '<div class="m d">Tell us what you would change — the draft below is written from the design on screen, and it updates as you design. Edit it, or send it as it is.</div>'
           + st.chat.map(function (m) {
             return '<div class="m ' + (m.from === "client" ? "c" : "d") + '">'
-              + (m.image ? '<img src="' + m.image + '" alt="" width="120" height="120" style="display:block;width:3.2rem;height:3.2rem;object-fit:contain;background:#fff;padding:0.25rem;border-radius:8px;margin-bottom:.45rem" />' : "")
+              + (m.image ? '<img src="' + m.image + '" alt="" width="120" height="120" style="display:block;width:3.2rem;height:3.2rem;object-fit:contain;background:#F9F6F0;padding:0.25rem;border-radius:8px;margin-bottom:.45rem" />' : "")
               + esc(m.text) + "</div>";
           }).join("") + "</div>";
         return '<section class="studio-panel studio-chat" aria-label="Custom design chat"><h2>Talk it through with the designer</h2>'
@@ -22177,7 +22178,7 @@ var PRODUCTS = [
             ? '<div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem">' + S.wishlist.slice(0, 6).map(function (id) {
               var p = findProduct(id);
               if (!p) return "";
-              return '<a href="#/item/' + p.id + '" style="display:flex;align-items:center;gap:0.75rem"><img src="' + p.image + '" alt="" loading="lazy" style="width:2.75rem;height:2.75rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.25rem;border:1px solid var(--border)" /><span style="min-width:0"><span style="display:block;font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + '</span><span style="display:block;font-size:0.75rem;color:var(--muted-foreground)">' + priceLabel(p) + "</span></span></a>";
+              return '<a href="#/item/' + p.id + '" style="display:flex;align-items:center;gap:0.75rem"><img src="' + p.image + '" alt="" loading="lazy" style="width:2.75rem;height:2.75rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.25rem;border:1px solid var(--border)" /><span style="min-width:0"><span style="display:block;font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + '</span><span style="display:block;font-size:0.75rem;color:var(--muted-foreground)">' + priceLabel(p) + "</span></span></a>";
             }).join("") + "</div>"
             : '<p style="margin-top:0.75rem;font-size:0.875rem;color:var(--muted-foreground)">Nothing set aside yet.</p>')
           + "</section></div>"
@@ -22207,7 +22208,7 @@ var PRODUCTS = [
         var piece = EJ.pwFindByQr ? EJ.pwFindByQr(code) : null;
         if (piece) {
           return '<div class="glass-soft" style="border-radius:0.25rem;padding:1.5rem"><p class="eyebrow">Piece record · ' + esc(code) + '</p>'
-            + '<div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center"><img src="' + piece.image + '" alt="" style="width:4.5rem;height:4.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.3rem;border:1px solid var(--border)" />'
+            + '<div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center"><img src="' + piece.image + '" alt="" style="width:4.5rem;height:4.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.3rem;border:1px solid var(--border)" />'
             + '<div style="min-width:0;flex:1 1 12rem"><p style="font-weight:500;font-size:1rem">' + esc(piece.name) + '</p>'
             + '<p style="margin-top:0.25rem;font-size:0.875rem;color:var(--muted-foreground)">' + esc(vendorName(piece.vendor)) + " · " + fmt(piece.price) + '</p>'
             + '<p style="margin-top:0.5rem"><span class="sub-chip">Status: live in the shop</span></p></div>'
@@ -22298,7 +22299,7 @@ var PRODUCTS = [
                 var p = row.product, l = row.line;
                 var lp = linePrice(l);
                 var itemHref = l.customSummary ? "#/studio?piece=" + p.id : "#/item/" + p.id;
-                return '<div style="display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;border-top:1px solid var(--border);padding:1rem 0;align-items:start"><a href="' + itemHref + '"><img src="' + p.image + '" alt="' + esc(p.name) + '" loading="lazy" style="width:5rem;height:5rem;object-fit:contain;background:#fff;padding:0.35rem;border-radius:0.25rem;border:1px solid var(--border)" /></a>'
+                return '<div style="display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;border-top:1px solid var(--border);padding:1rem 0;align-items:start"><a href="' + itemHref + '"><img src="' + p.image + '" alt="' + esc(p.name) + '" loading="lazy" style="width:5rem;height:5rem;object-fit:contain;background:#F9F6F0;padding:0.35rem;border-radius:0.25rem;border:1px solid var(--border)" /></a>'
                   + '<div style="min-width:0"><a href="' + itemHref + '" style="font-size:0.9375rem;line-height:1.4;display:block">' + esc(l.customSummary ? "Custom design — " + p.name : p.name) + '</a><p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + (l.customSummary ? esc(l.customSummary) : esc(p.metal) + " · " + esc(p.stone) + (l.origin ? " · " + (l.origin === "lab" ? "Lab-grown" : "Natural") + " stones" : "")) + '</p><div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem"><button type="button" class="icon-btn" style="width:2rem;height:2rem;border:1px solid var(--border)" aria-label="Decrease quantity" onclick="EJ.cartQty(\'' + p.id + "',-1)\">" + icon("minus", 14) + '</button><input aria-label="Quantity" value="' + l.qty + '" inputmode="numeric" onchange="EJ.cartQtySet(\'' + p.id + '\',this.value)" style="width:3rem;text-align:center;border:1px solid var(--border);border-radius:0.25rem;padding:0.375rem;font:inherit;background:transparent" /><button type="button" class="icon-btn" style="width:2rem;height:2rem;border:1px solid var(--border)" aria-label="Increase quantity" onclick="EJ.cartQty(\'' + p.id + "',1)\">" + icon("plus", 14) + "</button></div></div>"
                   + '<div style="text-align:right"><p style="font-family:var(--font-display);font-size:1.125rem">' + fmt(lp * l.qty) + '</p><p style="font-size:0.75rem;color:var(--muted-foreground)">' + fmt(lp) + (l.customSummary ? ' estimated' : ' each') + '</p><button type="button" onclick="EJ.cartRemove(\'' + p.id + '\')" style="margin-top:0.75rem;display:inline-flex;align-items:center;gap:0.375rem;font-size:0.75rem;color:var(--muted-foreground)">' + icon("trash", 14) + "Remove</button></div></div>";
               }).join("") + "</div></section>";
@@ -22487,7 +22488,7 @@ var PRODUCTS = [
       }
       function ckItemsHtml(items) {
         return items.map(function (it) {
-          return '<div style="display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);padding:0.75rem 0"><img src="' + it.image + '" alt="" loading="lazy" style="width:3.5rem;height:3.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.3rem;border:1px solid var(--border)" /><div style="min-width:0;flex:1"><p style="font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.name) + '</p><p style="font-size:11px;color:var(--muted-foreground)">Qty ' + it.qty + " · " + fmt2(it.price) + ' each</p></div><span style="font-size:0.875rem;color:var(--gold)">' + fmt2(it.price * it.qty) + "</span></div>";
+          return '<div style="display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);padding:0.75rem 0"><img src="' + it.image + '" alt="" loading="lazy" style="width:3.5rem;height:3.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.3rem;border:1px solid var(--border)" /><div style="min-width:0;flex:1"><p style="font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.name) + '</p><p style="font-size:11px;color:var(--muted-foreground)">Qty ' + it.qty + " · " + fmt2(it.price) + ' each</p></div><span style="font-size:0.875rem;color:var(--gold)">' + fmt2(it.price * it.qty) + "</span></div>";
         }).join("");
       }
       function ckTotalsLinesHtml(totals, placedOrder) {
@@ -23503,7 +23504,7 @@ var PRODUCTS = [
         var h = '<div class="house-row' + (sel ? " is-selected" : "") + '" role="row">'
           + '<label class="house-row-select">'
           + (selectable ? '<input type="checkbox" aria-label="Select ' + esc(r.name) + '"' + (sel ? " checked" : "") + ' onchange="EJ.hwToggleSelect(\'' + r.id + '\')" />' : "")
-          + '<img src="' + r.image + '" alt="" width="40" height="40" loading="lazy" style="width:40px;height:40px;border-radius:4px;object-fit:contain;background:#fff;padding:2px;border:1px solid var(--connect-line)" /></label>'
+          + '<img src="' + r.image + '" alt="" width="40" height="40" loading="lazy" style="width:40px;height:40px;border-radius:4px;object-fit:contain;background:#F9F6F0;padding:2px;border:1px solid var(--connect-line)" /></label>'
           + '<button type="button" style="min-width:0;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;color:inherit;padding:0" onclick="' + (selectable ? "EJ.hwToggleSelect('" + r.id + "')" : r.kind === "pending" ? "EJ.hwOpenPending(" + r.idx + ")" : "EJ.hwOpenEditor({kind:'draft',idx:" + r.idx + "})") + '">'
           + '<p style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(r.name) + "</p>"
           + '<p style="font-size:12px;color:var(--connect-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(sub) + "</p>"
@@ -24002,7 +24003,7 @@ var PRODUCTS = [
           + '<section style="border-bottom:1px solid var(--border);padding-bottom:20px"><p style="font-size:12px;color:var(--muted-foreground)">Image gallery</p>'
           + '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px">'
           + d.gallery.map(function (photo, i) {
-            return '<span style="position:relative;display:block"><img src="' + photo + '" alt="Product photograph ' + (i + 1) + '" style="width:88px;height:88px;border-radius:4px;object-fit:contain;background:#fff;padding:4px;border:1px solid var(--border)" /><button type="button" aria-label="Remove photograph ' + (i + 1) + '" onclick="EJ.hwEditorPhotoRemove(' + i + ')" style="position:absolute;top:0;right:0;width:24px;height:24px;display:grid;place-items:center;background:var(--popover);border:1px solid var(--border);border-radius:4px;cursor:pointer">' + icon("x", 12) + "</button></span>";
+            return '<span style="position:relative;display:block"><img src="' + photo + '" alt="Product photograph ' + (i + 1) + '" style="width:88px;height:88px;border-radius:4px;object-fit:contain;background:#F9F6F0;padding:4px;border:1px solid var(--border)" /><button type="button" aria-label="Remove photograph ' + (i + 1) + '" onclick="EJ.hwEditorPhotoRemove(' + i + ')" style="position:absolute;top:0;right:0;width:24px;height:24px;display:grid;place-items:center;background:var(--popover);border:1px solid var(--border);border-radius:4px;cursor:pointer">' + icon("x", 12) + "</button></span>";
           }).join("")
           + '<label style="width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--border);border-radius:4px;font-size:12px;cursor:pointer;background:var(--popover)">' + icon("imagePlus", 18) + 'Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none" onchange="EJ.hwEditorPhotos(this)" /></label>'
           + "</div></section>"
@@ -24847,7 +24848,7 @@ var PRODUCTS = [
       function pwDraftRow(d, actions) {
         var cat = findCategory(d.category);
         return '<div style="display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--border);border-radius:0.25rem;padding:1rem;background:var(--popover)">'
-          + '<img src="' + d.image + '" alt="" style="width:4.5rem;height:4.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.3rem;flex-shrink:0" />'
+          + '<img src="' + d.image + '" alt="" style="width:4.5rem;height:4.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.3rem;flex-shrink:0" />'
           + '<div style="min-width:0;flex:1"><p style="font-weight:500">' + esc(d.name) + '</p>'
           + '<p style="margin-top:0.25rem;font-size:0.75rem;color:var(--gold)">' + esc(pwBrandName(d.brandId)) + " · " + esc(cat ? cat.name : d.category) + " · " + (d.price > 0 ? fmt(d.price) : "Price to confirm") + "</p>"
           + '<p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc([d.metal, d.stone, d.carat].filter(Boolean).join(" · ") || "Details as sent") + "</p>"
@@ -25129,7 +25130,7 @@ var PRODUCTS = [
           if (p) {
             var studioLive = EJ._pwLiveIds.indexOf(p.id) >= 0;
             h += '<div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border:1px solid color-mix(in oklab, var(--gold) 40%, transparent);border-radius:0.25rem;padding:1rem;background:var(--popover)">'
-              + '<img src="' + p.image + '" alt="" style="width:4rem;height:4rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.3rem;flex-shrink:0" />'
+              + '<img src="' + p.image + '" alt="" style="width:4rem;height:4rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.3rem;flex-shrink:0" />'
               + '<div style="min-width:0;flex:1 1 12rem"><p style="font-weight:500">' + esc(p.name) + '</p>'
               + '<p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc(vendorName(p.vendor)) + " · " + priceLabel(p) + '</p>'
               + '<p style="margin-top:0.375rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center"><span class="sub-chip">QR ' + esc(EJ.qrNumFor(p)) + '</span><span class="sub-chip">' + (studioLive ? "Live — published from this studio" : "Live in the shop") + "</span></p></div>"
@@ -25271,7 +25272,7 @@ var PRODUCTS = [
           + '<option value="assets/hero-ring.jpg">Signature ring photo</option><option value="assets/emerald-ring.jpg">Emerald ring photo</option><option value="assets/atelier.jpg">Atelier photo</option></select></label>'
           + '<label style="display:block;font-size:0.875rem">…or upload a photo<input type="file" accept="image/*" onchange="EJ.pwPhotoPicked(this)" style="margin-top:0.375rem;width:100%;font:inherit;font-size:0.875rem" /></label>'
           + "</div>"
-          + (EJ._pwPhoto ? '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;font-size:0.875rem"><img src="' + EJ._pwPhoto + '" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.2rem;border:1px solid var(--border)" />Photo ready: ' + esc(EJ._pwPhotoName || "uploaded photo") + ' — used for the next product you add.<button type="button" class="btn-ghost" style="padding:0.375rem 0.75rem" onclick="EJ.pwPhotoClear()">Remove</button></p>' : "")
+          + (EJ._pwPhoto ? '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;font-size:0.875rem"><img src="' + EJ._pwPhoto + '" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.2rem;border:1px solid var(--border)" />Photo ready: ' + esc(EJ._pwPhotoName || "uploaded photo") + ' — used for the next product you add.<button type="button" class="btn-ghost" style="padding:0.375rem 0.75rem" onclick="EJ.pwPhotoClear()">Remove</button></p>' : "")
           + '<label style="display:block;font-size:0.875rem">Description<textarea name="description" rows="3" placeholder="The story of the piece — materials, making, sizing, delivery…" style="margin-top:0.375rem;' + PW_IN + '"></textarea></label>'
           + '<div><button type="submit" class="btn-gold">Add to review queue</button></div>'
           + "</form></section>";
@@ -25303,7 +25304,7 @@ var PRODUCTS = [
           + '<h2 style="font-family:var(--font-display);font-size:1.5rem">Live from this studio (' + live.length + ')</h2>';
         if (live.length) {
           h += '<div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem">' + live.map(function (p) {
-            return '<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border:1px solid var(--border);border-radius:0.25rem;padding:1rem;background:var(--popover)"><img src="' + p.image + '" alt="" style="width:3.5rem;height:3.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.3rem;flex-shrink:0" /><div style="min-width:0;flex:1 1 12rem"><p style="font-weight:500">' + esc(p.name) + '</p><p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc(vendorName(p.vendor)) + " · " + priceLabel(p) + " · QR " + EJ.qrNumFor(p) + '</p></div><a class="btn-ghost" style="padding:0.5rem 1rem" href="#/item/' + p.id + '">Open piece</a><button type="button" class="btn-ghost" style="padding:0.5rem 1rem" onclick="EJ.pwUnpublish(\'' + p.id + '\')">Take down</button></div>';
+            return '<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border:1px solid var(--border);border-radius:0.25rem;padding:1rem;background:var(--popover)"><img src="' + p.image + '" alt="" style="width:3.5rem;height:3.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.3rem;flex-shrink:0" /><div style="min-width:0;flex:1 1 12rem"><p style="font-weight:500">' + esc(p.name) + '</p><p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc(vendorName(p.vendor)) + " · " + priceLabel(p) + " · QR " + EJ.qrNumFor(p) + '</p></div><a class="btn-ghost" style="padding:0.5rem 1rem" href="#/item/' + p.id + '">Open piece</a><button type="button" class="btn-ghost" style="padding:0.5rem 1rem" onclick="EJ.pwUnpublish(\'' + p.id + '\')">Take down</button></div>';
           }).join("") + "</div>";
         } else {
           h += '<p style="margin-top:1rem;font-size:0.875rem;color:var(--muted-foreground)">Nothing published from the studio yet — approved pieces appear here and in the shop.</p>';
@@ -25354,7 +25355,7 @@ var PRODUCTS = [
             return '<div style="max-width:85%;border-radius:0.25rem;padding:0.75rem;font-size:0.875rem;line-height:1.6;' + (m.from === "client" ? "align-self:flex-end;background:color-mix(in oklab, var(--gold) 15%, transparent)" : "align-self:flex-start;background:var(--secondary)") + '">' + esc(m.body) + "</div>";
           }).join("")
           + (step >= 2 ? '<div style="border:1px solid color-mix(in oklab, var(--gold) 40%, transparent);border-radius:0.25rem;padding:0.75rem"><p style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold)">Co-browsing your screen</p><div style="margin-top:0.5rem;display:flex;flex-direction:column;gap:0.5rem">' + picks.map(function (p) {
-            return '<a href="#/item/' + p.id + '" style="display:flex;align-items:center;gap:0.5rem;font-size:0.875rem"><img src="' + p.image + '" alt="" style="width:2rem;height:2rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.2rem" />' + esc(p.name) + " · " + priceLabel(p) + "</a>";
+            return '<a href="#/item/' + p.id + '" style="display:flex;align-items:center;gap:0.5rem;font-size:0.875rem"><img src="' + p.image + '" alt="" style="width:2rem;height:2rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.2rem" />' + esc(p.name) + " · " + priceLabel(p) + "</a>";
           }).join("") + "</div></div>" : "")
           + '</div><form style="margin-top:1rem;display:flex;gap:0.5rem" onsubmit="return EJ.conciergeSend(event)"><input name="msg" placeholder="Ask Camille…" style="flex:1;border:1px solid var(--border);border-radius:0.25rem;padding:0.625rem;font:inherit;font-size:0.875rem;background:transparent" /><button type="submit" class="btn-gold">Send</button></form></div>';
       }
@@ -25534,7 +25535,7 @@ var PRODUCTS = [
         return '<button type="button" style="display:inline-flex;align-items:center;gap:0.375rem;font-size:0.875rem;color:var(--muted-foreground)" onclick="EJ.cwBack()">' + icon("arrowLeft", 16) + "All ateliers</button>"
           + '<div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.75rem">' + connectThreadImgHtml(t, v, "lg") + '<div style="min-width:0"><h1 style="font-family:var(--font-display);font-size:1.5rem">' + esc(t.subject) + '</h1>'
           + '<p style="margin-top:0.25rem;font-size:0.75rem;color:var(--muted-foreground)">' + esc(v.name) + " · Browser-only conversation preview</p></div></div>"
-          + (piece ? '<a href="#/item/' + piece.id + '" style="margin-top:1rem;display:flex;align-items:center;gap:0.75rem;border:1px solid var(--border);border-radius:0.25rem;padding:0.625rem"><img src="' + piece.image + '" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.25rem;object-fit:contain;background:#fff;padding:0.2rem;border:1px solid var(--border)" /><span style="font-size:0.875rem">' + esc(piece.name) + " · " + fmt(piece.price) + "</span></a>" : "")
+          + (piece ? '<a href="#/item/' + piece.id + '" style="margin-top:1rem;display:flex;align-items:center;gap:0.75rem;border:1px solid var(--border);border-radius:0.25rem;padding:0.625rem"><img src="' + piece.image + '" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.25rem;object-fit:contain;background:#F9F6F0;padding:0.2rem;border:1px solid var(--border)" /><span style="font-size:0.875rem">' + esc(piece.name) + " · " + fmt(piece.price) + "</span></a>" : "")
           + '<div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.75rem">' + t.messages.map(function (m) {
             var mine = m.from === "you";
             return '<div style="max-width:85%;border-radius:0.25rem;padding:0.75rem;font-size:0.875rem;line-height:1.6;' + (mine ? "align-self:flex-end;background:color-mix(in oklab, var(--gold) 15%, transparent)" : "align-self:flex-start;background:var(--secondary)") + '"><p style="font-size:0.6875rem;color:var(--muted-foreground)">' + esc(mine ? "You" : vendorName(t.vendor)) + " · " + new Date(m.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) + "</p><p>" + esc(m.body) + "</p></div>";
