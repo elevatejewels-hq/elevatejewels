@@ -169,7 +169,12 @@
 
       /* ===== Header (welcome-header.tsx) ===== */
       .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: var(--background); }
-      .header-inner { display: grid; grid-template-columns: auto auto minmax(0,1fr) auto auto; align-items: center; gap: 0.25rem; min-height: 4rem; padding: 0.5rem; }
+      .header-inner { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "logo contact ai badges" "search search search search"; align-items: center; gap: 0.5rem 0.25rem; min-height: 4rem; padding: 0.5rem; }
+      .header-inner > a { grid-area: logo; }
+      .header-inner > .icon-btn { grid-area: contact; }
+      .header-inner > .ai-btn { grid-area: ai; }
+      .header-inner > span { grid-area: badges; justify-self: end; }
+      .header-search-wrap { grid-area: search; }
       @media (min-width: 400px) { .header-inner { gap: 0.5rem; padding: 0.5rem 0.75rem; } }
       @media (min-width: 640px) { .header-inner { display: flex; min-height: 5rem; gap: 1rem; padding: 0.75rem 1.5rem; } }
       .header-crown { height: 2.25rem; width: 2.5rem; object-fit: contain; flex-shrink: 0; }
@@ -185,7 +190,7 @@
       @media (min-width: 640px) { .header-search { height: 3rem; gap: 0.5rem; padding: 0 1.25rem; } }
       .header-search input { min-width: 0; flex: 1; background: transparent; border: none; font-size: 0.875rem; color: var(--foreground); font-family: inherit; }
       .header-search input:focus { outline: none; }
-      .header-search .search-ico { display: none; width: 1rem; height: 1rem; color: var(--muted-foreground); flex-shrink: 0; }
+      .header-search .search-ico { display: block; width: 1rem; height: 1rem; color: var(--muted-foreground); flex-shrink: 0; }
       @media (min-width: 640px) { .header-search .search-ico { display: block; } }
       .acct-btn { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 0.375rem; border: 1px solid var(--border); background: #FAFAFC; box-shadow: 0 1px 3px oklch(0 0 0 / 5%); flex-shrink: 0; }
       .acct-btn svg { width: 1rem; height: 1rem; }
