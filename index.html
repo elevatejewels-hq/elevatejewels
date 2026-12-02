@@ -435,17 +435,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
  opacity:0;visibility:hidden;transform:scale(.85);transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
 #drawerOuterX.on{opacity:1;visibility:visible;transform:scale(1);transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1)}
 
-#qvLike{width:52px;border-radius:999px;border:0.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);
+#qvBack{width:52px;border-radius:999px;border:0.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);
  cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;touch-action:manipulation;
  transition:transform .3s cubic-bezier(.22,1,.36,1)}
-#qvLike:active{transform:scale(.92)}
-#qvLike svg{width:22px;height:22px;stroke:#C5A059;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#qvLike.on svg{fill:#D93025;stroke:#D93025}
+#qvBack:active{transform:scale(.92)}
+#qvBack svg{width:22px;height:22px;stroke:#C5A059;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #menu #mLike svg{stroke:#C5A059}
 #menu #mLike.on svg{fill:#D93025;stroke:#D93025}
 #menu #mLiked svg{stroke:#C5A059}
 @keyframes heartPop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
-#qvLike.pop svg,#mLike.pop svg,.lrow .heart.pop svg{animation:heartPop 240ms cubic-bezier(0.22,1,0.36,1)}
+#mLike.pop svg,.lrow .heart.pop svg{animation:heartPop 240ms cubic-bezier(0.22,1,0.36,1)}
 #likedovl{position:fixed;inset:0;z-index:148;background:rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
  opacity:0;pointer-events:none;transition:opacity .3s}
 #likedovl.on{opacity:1;pointer-events:auto}
@@ -819,7 +818,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
  <span class="badge" id="qvbadge"></span>
  <div class="rows" id="qvrows"></div>
  <div style="display:flex;gap:10px;align-items:stretch;margin-top:16px">
- <button id="qvLike" aria-label="Like this piece"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3 13.3 3 9.6 3 7 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7 21 9.6c0 3.7-4 6.9-9 10.9z"/></svg></button>
+ <button id="qvBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
  <button class="pbtn" id="qvOpen" style="flex:1;margin-top:0;justify-content:center">Open Full Page</button></div>
 </section>
 <div id="likedovl"></div>
@@ -4082,9 +4081,8 @@ function syncLikeUI() {
   const on = LIKED.has(cur);
   $('mLike').classList.toggle('on', on);
   $('mLikeT').textContent = on ? 'Liked' : 'Like This Piece';
-  $('qvLike').classList.toggle('on', LIKED.has(qvIdx));
 }
-function toggleLike(j) { const saving = !LIKED.has(j); if (saving) LIKED.add(j); else LIKED.delete(j); saveLiked(); syncLikeUI(); if (saving) { [$('qvLike'), $('mLike')].forEach(el => { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 300); }); } if (likedSheet.classList.contains('on')) renderLiked(); }
+function toggleLike(j) { const saving = !LIKED.has(j); if (saving) LIKED.add(j); else LIKED.delete(j); saveLiked(); syncLikeUI(); if (saving) { [$('mLike')].forEach(el => { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 300); }); } if (likedSheet.classList.contains('on')) renderLiked(); }
 function renderLiked() {
   const list = $('likedList'); list.innerHTML = '';
   $('likedEmpty').style.display = LIKED.size ? 'none' : 'block';
@@ -4106,7 +4104,7 @@ function closeLiked() { likedovl.classList.remove('on'); likedSheet.classList.re
 likedovl.addEventListener('click', closeLiked);
 $('mLike').addEventListener('click', () => { toggleLike(cur); });
 $('mLiked').addEventListener('click', () => { menu.classList.remove('on'); openLiked(); });
-$('qvLike').addEventListener('click', () => toggleLike(qvIdx));
+$('qvBack').addEventListener('click', closeQV);
 syncLikeUI(); /* reflect any likes restored from localStorage */
 
 /* ---------- book private viewing ---------- */
