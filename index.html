@@ -113,12 +113,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
  font-size:14px;color:#3D4C5E;display:flex;align-items:center;justify-content:center}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;touch-action:pan-y}
 .card{aspect-ratio:1/1;border-radius:24px;corner-shape:squircle;position:relative;cursor:pointer;
- background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+ background:rgba(255,255,255,.72);
  border:1px solid rgba(255,255,255,.85);
  box-shadow:0 8px 24px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.02),inset 0 1px 0 rgba(255,255,255,.9);
  display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;touch-action:manipulation;
  opacity:.85;transform:translateY(8px) scale(.985);
- transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .4s cubic-bezier(.22,1,.36,1);will-change:transform}
+ transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .4s cubic-bezier(.22,1,.36,1)}
 .card.in{opacity:1;transform:translateY(0) scale(1)}
 .card:active{transform:scale(.96);transition-duration:.14s}
 .card .ph{width:86%;height:86%;padding:3%;display:flex;align-items:center;justify-content:center;
@@ -248,7 +248,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
  -webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .4s}
 #xovl.on{opacity:1;pointer-events:auto}
 .hero{aspect-ratio:1/1;width:min(100%,48dvh);border-radius:28px;corner-shape:squircle;display:flex;align-items:center;justify-content:center;
- background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+ background:rgba(255,255,255,.72);
  border:1px solid rgba(255,255,255,.85);
  box-shadow:0 8px 24px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.02),inset 0 1px 0 rgba(255,255,255,.9);
  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;touch-action:pan-x;cursor:zoom-in}
@@ -3418,7 +3418,7 @@ function closePanels() { openPanelName = ''; Object.values(panels).forEach(el =>
 [['Rings', CATS.rings], ['Earrings', CATS.earrings], ['Necklaces', CATS.necklaces], ['Bracelets', CATS.bracelets], ['Watches', CATS.watches], ['Brooches', CATS.brooches], ['Cufflinks', CATS.cufflinks]].forEach(([label, src]) => {
   const b = document.createElement('button'); b.className = 'catcell';
   b.innerHTML = `<span class="th"><img alt=""></span><span>${label}</span>`;
-  b.querySelector('img').src = src;
+  const _ti=b.querySelector('img'); _ti.loading='lazy'; _ti.decoding='async'; _ti.src=src;
   b.addEventListener('click', () => { applyFilter('cat', label, label); closePanels(); $('gridtitle').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   $('catrow').appendChild(b);
 });
@@ -3631,7 +3631,7 @@ function showXPanel(which) {
       const q = PIECES[j];
       const b = document.createElement('button'); b.className = 'xrec';
       b.innerHTML = '<img alt=""><span><span class="n"></span><div class="h"></div></span>';
-      const xim = b.querySelector('img'); xim.src = q.img; classifyImg(xim);
+      const xim = b.querySelector('img'); xim.loading='lazy'; xim.decoding='async'; xim.src = q.img; classifyImg(xim);
       b.querySelector('.n').textContent = q.name;
       b.querySelector('.h').textContent = (HOUSES[q.house].name + ' · ' + (q.price > 0 ? ('$' + q.price.toLocaleString('en-US')) : 'Price to confirm')).toUpperCase();
       b.addEventListener('click', () => { setExpand(false); openPage(j); });
@@ -3886,7 +3886,7 @@ function renderBag() {
     const p = PIECES[j];
     const r = document.createElement('div'); r.className = 'lrow brow';
     r.innerHTML = '<img alt=""><span><span class="n">' + p.name + '</span><div class="h">' + p.ej + ' · ' + money(p.price) + (q > 1 ? ' × ' + q + ' — ' + money(p.price * q) : '') + '</div></span>';
-    r.querySelector('img').src = p.img;
+    const _ri=r.querySelector('img'); _ri.decoding='async'; _ri.src=p.img;
     const qty = document.createElement('div'); qty.className = 'qty';
     const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label', 'One less');
     const num = document.createElement('span'); num.className = 'qnum'; num.textContent = q;
@@ -4026,6 +4026,7 @@ const rpage = $('rpage');
 let repairOpen = false, rqServiceName = '';
 document.querySelectorAll('#svcgrid img').forEach(im => {
   const p = PIECES[+im.dataset.pi];
+  im.loading = 'lazy'; im.decoding = 'async';
   im.src = p.img;
   im.onload = () => { im.classList.add('ld'); im.closest('.ph').classList.add('done'); };
 });
@@ -4151,7 +4152,7 @@ function renderLiked() {
     const p = PIECES[j];
     const r = document.createElement('div'); r.className = 'lrow';
     r.innerHTML = `<img alt=""><span><span class="n">${p.name}</span><div class="h">${HOUSES[p.house].name.toUpperCase()} · ${p.price > 0 ? ('$' + p.price.toLocaleString()) : 'Price to confirm'}</div></span>`;
-    r.querySelector('img').src = p.img;
+    const _ri=r.querySelector('img'); _ri.decoding='async'; _ri.src=p.img;
     const h = document.createElement('button'); h.className = 'heart'; h.setAttribute('aria-label', 'Remove from liked');
     h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3 13.3 3 9.6 3 7 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C12.9 5.9 14.6 5 16.3 5 19 5 21 7 21 9.6c0 3.7-4 6.9-9 10.9z"/></svg>';
     h.addEventListener('click', e => { e.stopPropagation(); toggleLike(j); });
@@ -4380,11 +4381,13 @@ function matches(p,q){
   if(F.chips.sets && !((p.set||[]).length>0)) return false;
   return true;
 }
+var renderT=null;
+function scheduleRender(){ if(renderT) clearTimeout(renderT); renderT=setTimeout(function(){ renderT=null; render(); },120); }
 function render(){
   var q=input.value.trim(), out=[], i, p;
   for(i=0;i<PIECES.length && out.length<40;i++){ p=PIECES[i]; if(matches(p,q)) out.push(i); }
   if(!q && !F.cat && !F.metal && F.max>=25000 && !Object.keys(F.chips).length){
-    res.innerHTML='<div class="as-hint">Search 1,498 pieces — try a style, a metal, or an EJ number.</div>'; return;
+    res.innerHTML='<div class="as-hint">Search 1,563 pieces — try a style, a metal, or an EJ number.</div>'; return;
   }
   if(!out.length){ res.innerHTML='<div class="as-hint">No pieces match — try fewer words or clear a filter.</div>'; return; }
   res.innerHTML='';
@@ -4392,7 +4395,7 @@ function render(){
     p=PIECES[j];
     var b=document.createElement('button'); b.type='button'; b.className='as-row'; b.dataset.j=j;
     var th=document.createElement('span'); th.className='as-th';
-    var im=document.createElement('img'); im.src=p.img; im.alt=''; th.appendChild(im);
+    var im=document.createElement('img'); im.loading='lazy'; im.decoding='async'; im.src=p.img; im.alt=''; th.appendChild(im);
     var tx=document.createElement('span'); tx.className='as-tx';
     var t1=document.createElement('b'); t1.textContent=p.name;
     var t2=document.createElement('i'); t2.textContent=(p.metal||'—')+' \u2022 '+p.cat+' \u2022 '+p.ej;
@@ -4411,7 +4414,7 @@ function dock(){
   var kb=Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
   panel.style.bottom=(kb+12)+'px';
 }
-if(vv){ vv.addEventListener('resize',dock); vv.addEventListener('scroll',dock); }
+if(vv){ vv.addEventListener('resize',dock); vv.addEventListener('scroll',dock,{passive:true}); }
 function open(){
   var home=document.getElementById('searchInput');
   if(home && home.value && !input.value) input.value=home.value;
@@ -4430,9 +4433,9 @@ var homeIn=document.getElementById('searchInput');
 if(homeIn) homeIn.addEventListener('focus',function(){ open(); });
 ovl.addEventListener('click',function(e){ if(e.target===ovl) close(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ovl.classList.contains('on')) close(); });
-input.addEventListener('input',render);
+input.addEventListener('input',scheduleRender);
 document.getElementById('asFilterBtn').addEventListener('click',function(){ fpanel.classList.toggle('on'); });
-priceR.addEventListener('input',function(){ F.max=+priceR.value; priceLbl.textContent = F.max>=25000 ? 'Any price' : 'Up to '+money(F.max); render(); });
+priceR.addEventListener('input',function(){ F.max=+priceR.value; priceLbl.textContent = F.max>=25000 ? 'Any price' : 'Up to '+money(F.max); scheduleRender(); });
 metalS.addEventListener('change',function(){ F.metal=metalS.value; render(); });
 catS.addEventListener('change',function(){ F.cat=catS.value; render(); });
 document.querySelectorAll('#aiSearch .as-chip').forEach(function(ch){
