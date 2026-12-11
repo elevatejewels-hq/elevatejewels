@@ -96,6 +96,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 .modepill{display:flex;background:rgba(120,130,145,.16);border:none;border-radius:999px;padding:2px;margin:0 16px 12px 0;cursor:pointer;flex:0 0 auto}
 .modepill span{padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#5A6B7E;white-space:nowrap}
 .modepill span.on{background:#fff;color:#1D1D1F;box-shadow:0 1px 4px rgba(20,30,45,.18)}
+.secrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 0}
+.secrow .modepill{margin:0}
+.secnote{font-size:12.5px;color:#7C8DA0}
+.colhead .sech{margin-top:10px}
 .srow{margin:2px -16px 16px}
 .srow.hid{display:none}
 .srow-label{font-size:13.5px;font-weight:600;letter-spacing:-0.01em;padding:0 16px 7px}
@@ -568,6 +572,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
   <a class="pbtn ghost" href="mailto:info@elevatejewelsny.com">Email the Concierge</a>
  </section>
  <div id="filterbar"><span class="fl" id="filterlabel"></span><button id="filterclear" aria-label="Clear filter">✕</button></div>
+ <div class="secrow"><div class="modepill" id="secpill" role="tablist" aria-label="Collection section"><span data-s="shop" class="on">Available Now</span><span data-s="custom">Custom Jewels</span></div><span class="secnote" id="secnote"></span></div>
  <div class="colhead"><h2 class="sech" id="gridtitle">The Collection</h2><button class="modepill" id="modepill" aria-label="Collection view"><span data-m="mixed" class="on">Mixed</span><span data-m="synced">Synced Suites</span></button></div>
  <div class="grid" id="grid"></div>
  <div id="syncwrap" style="display:none"></div>
@@ -3281,11 +3286,27 @@ function makeCard(j, tap) {
 }
 /* ---------- home grid + filters ---------- */
 const grid = $('grid'), gridMore = $('gridMore'), filterbar = $('filterbar'), filterlabel = $('filterlabel');
+/* ---------- sections (2026-12-11): default = Available Now (buyable, price > 0);
+   Custom section = Custom Jewels (price === 0, made to order). Nothing is removed:
+   the section predicate only scopes listing views (grid, suites, search). ---------- */
+var SECTION = 'shop';
+function inSection(p) { return SECTION === 'custom' ? p.price === 0 : p.price > 0; }
+function sectionCount() { let n = 0; PIECES.forEach(p => { if (inSection(p)) n++; }); return n; }
+function secNoteUpd() { const note = $('secnote'); if (note) note.textContent = SECTION === 'custom' ? sectionCount().toLocaleString('en-US') + ' made-to-order designs \u2014 our concierge confirms each price' : sectionCount().toLocaleString('en-US') + ' pieces in stock and ready to buy'; }
+function setSection(s) {
+  SECTION = s;
+  document.querySelectorAll('#secpill span').forEach(sp => sp.classList.toggle('on', sp.dataset.s === s));
+  secNoteUpd();
+  F = {kind: 'all', value: '', label: ''}; gridLimit = 24;
+  if (mode === 'synced') buildSync(); else renderGrid();
+  if (!pageOpen && !repairOpen) setDocks('home');
+}
 let F = {kind: 'all', value: '', label: ''}, gridExpanded = false;
 let gridLimit = 24, lastOrdered = [];
 function filteredIdx() {
   return PIECES.map((p, j) => j).filter(j => {
     const p = PIECES[j];
+    if (!inSection(p)) return false;
     if (F.kind === 'all') return true;
     if (F.kind === 'cat') return p.cat === F.value;
     if (F.kind === 'house') return p.house === F.value;
@@ -3305,9 +3326,11 @@ function renderGrid() {
   gridMore.textContent = 'See More →';
   filterbar.classList.toggle('on', F.kind !== 'all');
   filterlabel.textContent = F.label || '';
-  $('gridtitle').textContent = F.kind === 'all' ? 'The Collection' : (F.label || 'The Collection');
+  $('gridtitle').textContent = F.kind === 'all' ? (SECTION === 'custom' ? 'Custom Jewels \u2014 Made to Order' : 'The Collection') : (F.label || 'The Collection');
 }
-function applyFilter(kind, value, label) { if (mode !== 'mixed') setMode('mixed'); F = {kind, value, label}; gridLimit = 24; renderGrid(); if (!pageOpen && !repairOpen) setDocks('home'); }
+function applyFilter(kind, value, label) { if (kind === 'custom') { setSection('custom'); return; } if (mode !== 'mixed') setMode('mixed'); F = {kind, value, label}; gridLimit = 24; renderGrid(); if (!pageOpen && !repairOpen) setDocks('home'); }
+document.querySelectorAll('#secpill span').forEach(sp => sp.addEventListener('click', () => { if (SECTION !== sp.dataset.s) { setSection(sp.dataset.s); $('gridtitle').scrollIntoView({behavior: 'smooth', block: 'start'}); } }));
+secNoteUpd();
 gridMore.addEventListener('click', () => { if (mode === 'synced') { syncExpanded = !syncExpanded; buildSync(); gridMore.textContent = syncExpanded ? 'See Less' : 'See More →'; } else { gridLimit += 48; lastOrdered.slice(gridLimit - 48, gridLimit).forEach(j => grid.appendChild(makeCard(j, openQV))); gridMore.style.display = lastOrdered.length > gridLimit ? 'inline-block' : 'none'; } });
 $('filterclear').addEventListener('click', () => applyFilter('all', '', ''));
 /* ---------- 2D style matrix: Synced Suites ---------- */
@@ -3355,7 +3378,7 @@ function mixedOrder(idxs) {
 function buildSync() {
   syncwrap.innerHTML = '';
   const raw = new Map();
-  PIECES.forEach((p, j) => { const k = metalColor(p) + '|' + gemPalette(p); if (!raw.has(k)) raw.set(k, []); raw.get(k).push(j); });
+  PIECES.forEach((p, j) => { if (!inSection(p)) return; const k = metalColor(p) + '|' + gemPalette(p); if (!raw.has(k)) raw.set(k, []); raw.get(k).push(j); });
   const groups = new Map();
   for (const [k, idxs] of raw) {
     const pal = k.split('|')[1];
@@ -3373,7 +3396,7 @@ function buildSync() {
   /* smart session rotation: secondary rows rotate slightly per session; the hero row stays first */
   if (rows.length > 2 && SESSION_SEED) { const r = SESSION_SEED % (rows.length - 1); rows = [rows[0], ...rows.slice(1 + r), ...rows.slice(1, 1 + r)]; }
   const placed = new Set(); rows.forEach(r => r.idxs.forEach(j => placed.add(j)));
-  const rest = PIECES.map((p, j) => j).filter(j => !placed.has(j));
+  const rest = PIECES.map((p, j) => j).filter(j => !placed.has(j) && inSection(PIECES[j]));
   if (rest.length) rows.push({toneName: 'Atelier', gem: 'Statement Pieces', idxs: rest});
   let rowNo = 0;
   for (const row of rows) {
@@ -3423,7 +3446,7 @@ function closePanels() { openPanelName = ''; Object.values(panels).forEach(el =>
   $('catrow').appendChild(b);
 });
 /* most looked-at — smooth auto-rotation, seamless loop, user always wins (v15) */
-const MOST_IDX = [0,1,589,597,795,641,619,603];
+const MOST_IDX = [0,1,589,597,603]; /* 2026-12-11: buyable only \u2014 EJ-100694 (idx 795), EJ-100895 (idx 641), EJ-100869 (idx 619) are Custom (price 0) and left the home row; add the indexes back to restore them */
 const mrow = $('mostrow');
 MOST_IDX.forEach(j => mrow.appendChild(makeCard(j, openQV)));
 MOST_IDX.forEach(j => mrow.appendChild(makeCard(j, openQV))); /* second set — the loop clone */
@@ -3738,7 +3761,7 @@ function similarIdx(i) {
   const me = PIECES[i], mt = me._mc, mk = cutOf(me), mates = new Set(me.set || []);
   const arr = PIECES.map((p, j) => {
     let sc = 0;
-    if (j !== i && p.id !== 'llg-ns-03') {
+    if (j !== i && p.id !== 'llg-ns-03' && (p.price > 0) === (me.price > 0)) {
       if (mates.has(j)) sc = 100;
       else if (mt && p._mc === mt) {
         sc = 10;
@@ -4372,6 +4395,7 @@ Object.keys(METALS).forEach(function(k){var o=document.createElement('option');o
 ['Rings','Necklaces','Earrings','Bracelets','Watches','Brooches','Cufflinks'].forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;catS.appendChild(o);});
 function toks(q){return q.toLowerCase().split(/\s+/).filter(Boolean);}
 function matches(p,q){
+  if (typeof inSection === 'function' && !inSection(p)) return false;
   var t=toks(q); if(t.length && !t.every(function(x){return (p._s||'').indexOf(x)>=0;})) return false;
   if(F.cat && p.cat!==F.cat) return false;
   if(F.metal && p._mc!==F.metal) return false;
@@ -4387,7 +4411,8 @@ function render(){
   var q=input.value.trim(), out=[], i, p;
   for(i=0;i<PIECES.length && out.length<40;i++){ p=PIECES[i]; if(matches(p,q)) out.push(i); }
   if(!q && !F.cat && !F.metal && F.max>=25000 && !Object.keys(F.chips).length){
-    res.innerHTML='<div class="as-hint">Search 1,563 pieces — try a style, a metal, or an EJ number.</div>'; return;
+    var secN=0; for(var si=0;si<PIECES.length;si++) if(inSection(PIECES[si])) secN++;
+    res.innerHTML='<div class="as-hint">Search '+secN.toLocaleString('en-US')+' pieces — try a style, a metal, or an EJ number.</div>'; return;
   }
   if(!out.length){ res.innerHTML='<div class="as-hint">No pieces match — try fewer words or clear a filter.</div>'; return; }
   res.innerHTML='';
